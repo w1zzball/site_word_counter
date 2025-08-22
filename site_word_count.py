@@ -4,8 +4,9 @@ from typing import Generator
 from functools import reduce 
 from sys import argv
 import string
+import matplotlib.pyplot as plt
 
-def words(s:str)->Generator[str,None,None]:
+def get_words(s:str)->Generator[str,None,None]:
     #strip away surrounding punctuation
     for w in s.split():
         clean = w.strip(string.punctuation)
@@ -18,7 +19,7 @@ def dict_count(d:dict,s:str)->dict:
     return d
 
 def stream_count(f:str)->dict[str,int]:
-    return reduce(dict_count,words(f),{})
+    return reduce(dict_count,get_words(f),{})
 
 try:
     if(len(argv)>1):
@@ -29,7 +30,13 @@ try:
     soup = BeautifulSoup(body,'html.parser')
     site_text = soup.get_text()
     word_count = stream_count(site_text)
-    print(word_count)
+    words = list(word_count.keys())
+    counts = list(word_count.values())
+    print(counts)
+    plt.plot(words,counts)
+    plt.show()
 except:
     print("ERROR OPENING SITE")
 
+
+ 
