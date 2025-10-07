@@ -15,8 +15,9 @@ def get_words(s:str)->Generator[str,None,None]:
 
 
 def dict_count(d:dict,s:str)->dict:
-    d[s]=d.get(s,0)+1
-    return d
+    r=d
+    r[s]=r.get(s,0)+1
+    return r 
 
 def stream_count(f:str)->dict[str,int]:
     return reduce(dict_count,get_words(f),{})
